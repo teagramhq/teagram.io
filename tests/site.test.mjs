@@ -148,6 +148,16 @@ function showcase(page) {
   return section;
 }
 
+function pageText(source) {
+  return source.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ');
+}
+
+// Checks the source for attributes and metadata, and the text for phrases that markup or line breaks split.
+function assertNeverSays(source, pattern, label) {
+  assert.doesNotMatch(source, pattern, label);
+  assert.doesNotMatch(pageText(source), pattern, label);
+}
+
 function pngDimensions(path) {
   const image = readFileSync(path);
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${path} is a PNG`);
@@ -274,6 +284,16 @@ test('reference checks catch reordered attributes, protocol-relative URLs and qu
   assert.throws(() => assertInPageLinksResolve('<a href="#missing">FAQ</a>'), /points to an id/);
 });
 
+test('claim checks read through links, line breaks and the drawn windows', () => {
+  for (const source of [
+    '<p>Anyone can <a href="#faq-account">create an account</a></p>',
+    '<div class="win mac"><div class="b-text">Anyone can\n  <b>create</b> an&nbsp;account</div></div>',
+    '<meta name="description" content="Anyone can create an account">',
+  ]) {
+    assert.throws(() => assertNeverSays(source, /Anyone can create an account/i, 'retired claim'), /retired claim/, source);
+  }
+});
+
 test('each drawn window has one text alternative and nothing in it takes the focus', () => {
   const stage = showcase(html());
   const windows = htmlTags(stage).filter(({ attributes }) => attributes.role === 'img');
@@ -290,7 +310,7 @@ test('each drawn window has one text alternative and nothing in it takes the foc
 });
 
 test('the windows show only their fictional content', () => {
-  const text = showcase(html()).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  const text = pageText(showcase(html()));
   assert.match(text, /Tea club/);
   assert.doesNotMatch(text, /telegram/i);
   assert.doesNotMatch(text, /\+?\d[\d ()-]{6,}\d/, 'no phone number');
@@ -322,7 +342,7 @@ test('no captured app picture, mug or script is on the site', () => {
     const text = readFileSync(file, 'utf8');
     assert.doesNotMatch(text, /mug/i, `${relativeName(file)} does not mention the mug`);
     assert.doesNotMatch(text, /<script\b|javascript:|<[^>]*\son[a-z]+\s*=/i, `${relativeName(file)} runs no script`);
-    assert.doesNotMatch(text, /coming soon|Anyone can create an account/i, `${relativeName(file)} has no retired copy`);
+    assertNeverSays(text, /coming soon|Anyone can create an account/i, `${relativeName(file)} has no retired copy`);
   }
 });
 
@@ -343,9 +363,9 @@ test('the brand, font and pattern files are self-hosted and the licences ship wi
 });
 
 test('the page with everything it loads stays under 190 KB', () => {
-  const loaded = new Set(resourceReferences(html(), css()).map(({ value }) => publicFile(value).href));
-  const files = [htmlPath, stylesPath, ...[...loaded].map((href) => new URL(href))];
-  const bytes = files.reduce((total, file) => total + statSync(file).size, 0);
+  const referenced = resourceReferences(html(), css()).map(({ value }) => publicFile(value));
+  const loaded = new Set([htmlPath, stylesPath, ...referenced].map((url) => url.href));
+  const bytes = [...loaded].reduce((total, href) => total + statSync(new URL(href)).size, 0);
   assert.ok(bytes <= 190_000, `the page loads ${bytes} bytes`);
 });
 
@@ -389,7 +409,7 @@ test('the page holds no personal data, private hostnames or banned claims', () =
     'Anyone can create an account',
     'where anyone can sign up',
   ]) {
-    assert.doesNotMatch(page, new RegExp(phrase, 'i'), `page does not say "${phrase}"`);
+    assertNeverSays(page, new RegExp(phrase, 'i'), `page does not say "${phrase}"`);
   }
 });
 

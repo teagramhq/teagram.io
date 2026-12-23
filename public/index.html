@@ -6,17 +6,15 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#F7FAF8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="Teagram is a messenger you can host yourself, so your chats stay on your own server. Sign up with a username and a password, no phone number or email.">
-
     <title>Teagram: self-hosted, private messaging with just a username</title>
+    <meta name="description" content="Teagram is a messenger you can host yourself, so your chats stay on your own server. Sign up with a username and a password, no phone number or email.">
     <link rel="canonical" href="https://teagram.io/">
-    <link rel="preload" href="./assets/fonts/besley-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="icon" type="image/png" sizes="16x16" href="./assets/brand/t-primary-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/t-primary-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/brand/t-primary-64.png">
     <link rel="apple-touch-icon" sizes="256x256" href="./assets/brand/t-primary-256.png">
+    <link rel="preload" href="./assets/fonts/besley-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
-
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Teagram">
     <meta property="og:title" content="Teagram: self-hosted, private messaging with just a username">
@@ -57,26 +55,265 @@
           <div class="hero-side">
             <p class="lead">Teagram is a messaging app with an <a href="https://github.com/teagramhq/teagram-server">open-source server</a> you can run yourself, so your chats are stored on a machine you control. Sign up with a username and a password: no phone number, no email.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://github.com/teagramhq/teagram-desktop/releases">Download for macOS</a>
-              <p class="soon">Teagram Web is coming soon.</p>
+              <a class="btn btn-primary" href="https://web.teagram.io/">Open Teagram Web</a>
+              <a class="btn btn-secondary" href="https://github.com/teagramhq/teagram-desktop/releases">Download for macOS</a>
             </div>
-            <p class="fine">Free. For Macs with Apple silicon and macOS 13 or later.</p>
+            <p class="fine">Free. New accounts on Teagram Web need <a href="#faq-account">an invite</a>. The Mac app needs Apple silicon and macOS 13 or later.</p>
           </div>
         </div>
       </section>
 
       <section class="showcase" aria-label="Teagram on Mac and on the web">
         <div class="wrap">
-          <div class="stage">
-            <picture class="shot shot-desktop">
-              <source media="(prefers-color-scheme: dark)" srcset="./assets/shots/mac-dark.webp">
-              <img src="./assets/shots/mac-light.webp" width="1680" height="1050" fetchpriority="high" alt="Teagram for Mac with a group chat open next to the chat list">
-            </picture>
-            <picture class="shot shot-web">
-              <source media="(prefers-color-scheme: dark)" srcset="./assets/shots/web-dark.webp">
-              <img src="./assets/shots/web-light.webp" width="520" height="1125" loading="lazy" alt="Teagram Web in a phone-sized browser window, showing the same group chat">
-            </picture>
+          <div class="stage" data-nosnippet>
             <svg class="stage-tail" viewBox="0 0 136 112" aria-hidden="true" focusable="false"><path d="M0 0H136C136 16 129 31 116 41L34 106C21 116 0 107 0 90Z"/></svg>
+            <svg class="win-defs" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ea"/><stop offset="1" stop-color="#f3ecdd"/></linearGradient>
+                <linearGradient id="ph-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c2a2"/><stop offset="1" stop-color="#b6976f"/></linearGradient>
+                <radialGradient id="ph-pot" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#ece8df"/><stop offset="1" stop-color="#c9c2b3"/></radialGradient>
+                <linearGradient id="ph-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <symbol id="w-photo" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+                <rect width="400" height="250" fill="url(#ph-sky)"/>
+                <circle cx="70" cy="70" r="62" fill="#9cc7a0" opacity="0.55"/>
+                <circle cx="300" cy="46" r="74" fill="#a9d0ae" opacity="0.5"/>
+                <circle cx="196" cy="96" r="40" fill="#b9d9b4" opacity="0.5"/>
+                <path d="M128 0h14v172h-14zM268 0h14v172h-14z" fill="#fbf8f1"/>
+                <path d="M0 66h400v10H0z" fill="#fbf8f1" opacity="0.9"/>
+                <rect y="0" width="210" height="172" fill="url(#ph-glow)" opacity="0.5"/>
+                <rect y="166" width="400" height="84" fill="url(#ph-table)"/>
+                <path d="M0 166h400v5H0z" fill="#f1e2c9"/>
+                <ellipse cx="156" cy="226" rx="86" ry="9" fill="#5b4326" opacity="0.26"/>
+                <path d="M94 150c-34-8-38 44-2 46" fill="none" stroke="#ded8cb" stroke-width="11" stroke-linecap="round"/>
+                <path d="M212 168c20-2 30-18 36-36l14 6c-8 28-22 48-50 54z" fill="#e4dfd3"/>
+                <ellipse cx="156" cy="172" rx="66" ry="54" fill="url(#ph-pot)"/>
+                <ellipse cx="156" cy="124" rx="36" ry="9" fill="#d5cfc1"/>
+                <ellipse cx="156" cy="121" rx="30" ry="7" fill="#f7f4ec"/>
+                <circle cx="156" cy="111" r="8" fill="#e9e4d8"/>
+                <path d="M150 96c-10-12 10-18 0-32M168 92c-8-10 8-15 0-27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+                <ellipse cx="316" cy="224" rx="62" ry="10" fill="#5b4326" opacity="0.22"/>
+                <ellipse cx="316" cy="214" rx="60" ry="13" fill="#f4f0e7"/>
+                <ellipse cx="316" cy="211" rx="46" ry="8" fill="#e2dccf"/>
+                <ellipse cx="300" cy="206" rx="24" ry="8" fill="#b9813a"/>
+                <ellipse cx="300" cy="202" rx="24" ry="8" fill="#dba85c"/>
+                <ellipse cx="332" cy="203" rx="24" ry="8" fill="#b9813a"/>
+                <ellipse cx="332" cy="199" rx="24" ry="8" fill="#e3b46a"/>
+                <ellipse cx="316" cy="192" rx="24" ry="8" fill="#b9813a"/>
+                <ellipse cx="316" cy="188" rx="24" ry="8" fill="#ecc27c"/>
+                <path d="M306 187h2M316 185h2M325 188h2M314 191h2" stroke="#a8702c" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M40 166c0-16 4-30 12-44" fill="none" stroke="#4f8a58" stroke-width="4" stroke-linecap="round"/>
+                <path d="M52 122c-16-2-24-12-24-26c14 2 24 10 24 26zM50 128c14-6 26-2 32 8c-12 6-24 4-32-8zM44 144c-14-4-24 0-28 10c12 4 22 0 28-10z" fill="#5f9d68"/>
+                <path d="M26 166h30l-4 34H30z" fill="#c97f5d"/>
+                <path d="M24 162h34v8H24z" fill="#b56d4c"/>
+              </symbol>
+              <symbol id="w-av-leaf" viewBox="0 0 46 46">
+                <rect width="46" height="46" fill="#d9ecc7"/>
+                <path d="M9 37c0-17 9-27 28-28c1 19-9 29-28 28z" fill="#5fa55a"/>
+                <path d="M10 36c7-10 14-17 25-25M17 28l-1-8M23 22l-1-7M19 27l8 1M25 21l7 1" fill="none" stroke="#e9f6dc" stroke-width="1.6" stroke-linecap="round"/>
+              </symbol>
+              <symbol id="w-av-bloom" viewBox="0 0 46 46">
+                <rect width="46" height="46" fill="#fbe3d6"/>
+                <g fill="#e8798f"><circle cx="23" cy="12.5" r="7"/><circle cx="33" cy="19.7" r="7"/><circle cx="29.2" cy="31.4" r="7"/><circle cx="16.8" cy="31.4" r="7"/><circle cx="13" cy="19.7" r="7"/></g>
+                <circle cx="23" cy="23" r="5.6" fill="#f7c948"/>
+              </symbol>
+              <symbol id="w-av-book" viewBox="0 0 46 46">
+                <rect width="46" height="46" fill="#3d5a80"/>
+                <path d="M23 15c-4-3-9-4-14-3v19c5-1 10 0 14 3z" fill="#f3efe6"/>
+                <path d="M23 15c4-3 9-4 14-3v19c-5-1-10 0-14 3z" fill="#dcd6c8"/>
+                <path d="M13 17.5c2.5-.3 5 .2 7 1.3M13 22c2.5-.3 5 .2 7 1.3M26 18.8c2-1.1 4.5-1.6 7-1.3M26 23.3c2-1.1 4.5-1.6 7-1.3" fill="none" stroke="#8a93a5" stroke-width="1.3" stroke-linecap="round"/>
+              </symbol>
+              <symbol id="w-like" viewBox="0 0 18 18">
+                <path d="M2 8.2h3v7.3H2z" fill="#f0a020"/>
+                <path d="M5.8 8.3 8.7 2.4c1.4 0 2.3 1 2.1 2.5l-.4 2.2h3.7c1.2 0 2 1 1.7 2.2l-1.2 4.8c-.2.9-1 1.4-1.9 1.4H5.8z" fill="#ffc83d"/>
+              </symbol>
+              <symbol id="w-heart" viewBox="0 0 18 18">
+                <path d="M9 15.6C4.8 12.4 2 9.9 2 6.8C2 4.6 3.7 3 5.7 3C7 3 8.3 3.7 9 4.9C9.7 3.7 11 3 12.3 3C14.3 3 16 4.6 16 6.8c0 3.1-2.8 5.6-7 8.8z" fill="#f0455a"/>
+              </symbol>
+              <symbol id="w-check" viewBox="0 0 18 12"><path d="m3.5 6.3 3.3 3.3L14.5 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+              <symbol id="w-checks" viewBox="0 0 18 12"><path d="m1 6.5 3.2 3.2 7.3-7.5M8.3 8.5l1.2 1.2L17 2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+              <symbol id="w-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+              <symbol id="w-f-all" viewBox="0 0 32 32"><path d="M13 4C7 4 3 7.8 3 12.5c0 2.7 1.4 5 3.6 6.6L5.5 23.5l5-2.7c.8.2 1.6.2 2.5.2c6 0 10-3.8 10-8.5S19 4 13 4z" fill="currentColor"/><path d="M25.4 13.3c1.7 1.3 2.6 3.1 2.6 5.1c0 2-1 3.8-2.8 5.1l.8 3.5l-4-2.1c-.7.1-1.3.2-2 .2c-2.6 0-4.9-.9-6.4-2.4c6.6-.3 11.5-4.2 11.8-9.4z" fill="currentColor" opacity="0.75"/></symbol>
+              <symbol id="w-f-folder" viewBox="0 0 32 32"><path d="M5 8.5C5 7.1 6.1 6 7.5 6h5.7c.7 0 1.3.3 1.8.8L16.8 9h7.7C25.9 9 27 10.1 27 11.5v11c0 1.4-1.1 2.5-2.5 2.5h-17C6.1 25 5 23.9 5 22.5z" fill="currentColor"/></symbol>
+              <symbol id="w-f-group" viewBox="0 0 32 32"><circle cx="11" cy="11.5" r="4.3" fill="currentColor"/><circle cx="21.5" cy="11.5" r="4.3" fill="currentColor"/><path d="M3 24.5c0-4 3.6-6.5 8-6.5c1.9 0 3.7.5 5.1 1.3c1.5-.8 3.4-1.3 5.4-1.3c4.4 0 7.5 2.5 7.5 6.5V26H3z" fill="currentColor"/></symbol>
+              <symbol id="w-f-channel" viewBox="0 0 32 32"><path d="M24 5.5v19c0 .8-.9 1.3-1.6.8L16 21H9.5C7.6 21 6 19.4 6 17.5v-3C6 12.6 7.6 11 9.5 11H16l6.4-4.3c.7-.5 1.6 0 1.6-1.2zM10 22.5h4.5V27c0 .6-.4 1-1 1H11c-.6 0-1-.4-1-1z" fill="currentColor"/></symbol>
+              <symbol id="w-f-edit" viewBox="0 0 32 32"><path d="M6 11h13M25 11h1M6 21h1M13 21h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="21" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+              <symbol id="w-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+              <symbol id="w-panel" viewBox="0 0 24 24"><rect x="3.8" y="4.8" width="16.4" height="14.4" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14.5 5v14" stroke="currentColor" stroke-width="1.7"/></symbol>
+              <symbol id="w-dots" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor"/></symbol>
+              <symbol id="w-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+              <symbol id="w-attach" viewBox="0 0 24 24"><path d="m20.5 11.5-8.3 8.3a5.2 5.2 0 0 1-7.4-7.4l8.5-8.5a3.5 3.5 0 0 1 5 5l-8.5 8.4a1.8 1.8 0 0 1-2.5-2.5l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+              <symbol id="w-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 14c.8 1.5 2.1 2.3 3.7 2.3s2.9-.8 3.7-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/></symbol>
+              <symbol id="w-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+              <symbol id="w-i-group" viewBox="0 0 16 14"><circle cx="5.5" cy="4.5" r="2.4" fill="currentColor"/><circle cx="11.3" cy="5" r="2" fill="currentColor"/><path d="M1 12.5C1 10 3 8.5 5.5 8.5S10 10 10 12.5zM11 12.5c0-1.3-.4-2.4-1.1-3.3c.4-.1.9-.2 1.4-.2c2 0 3.7 1.2 3.7 3.5z" fill="currentColor"/></symbol>
+              <symbol id="w-i-channel" viewBox="0 0 16 14"><path d="M12.5 1.5v10L8 8.8H4.5C3.4 8.8 2.5 7.9 2.5 6.8v-.6c0-1.1.9-2 2-2H8zM5 9.8h2.5V12c0 .3-.2.5-.5.5H5.5c-.3 0-.5-.2-.5-.5z" fill="currentColor"/></symbol>
+            </svg>
+            <div class="shot shot-desktop" role="img" aria-label="Teagram for Mac with the group chat Tea club open.">
+              <div class="win mac" aria-hidden="true">
+                <div class="mac-title"><i></i><i></i><i></i>Tea club</div>
+                <div class="mac-body">
+                  <div class="mac-folders">
+                    <div class="mac-menu"><svg focusable="false"><use href="#w-menu"/></svg></div>
+                    <div class="mac-folder on"><svg focusable="false"><use href="#w-f-all"/></svg><span>All chats</span></div>
+                    <div class="mac-folder"><svg focusable="false"><use href="#w-f-folder"/></svg><span>Personal</span></div>
+                    <div class="mac-folder"><svg focusable="false"><use href="#w-f-group"/></svg><span>Groups</span></div>
+                    <div class="mac-folder"><svg focusable="false"><use href="#w-f-channel"/></svg><span>Channels</span></div>
+                    <div class="mac-folder"><svg focusable="false"><use href="#w-f-edit"/></svg><span>Edit</span></div>
+                  </div>
+                  <div class="mac-list">
+                    <div class="mac-search">Search</div>
+                    <div class="mac-row on">
+                      <div class="mac-who"><div class="av"><span>TC</span></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><svg focusable="false"><use href="#w-i-group"/></svg><span class="mac-name cut">Tea club</span><span class="mac-date">15:53</span></div>
+                        <div class="mac-last cut"><b>Ana:</b> What a lovely pot. See you on Sunday.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who online"><div class="av av-pic"><svg viewBox="0 0 46 46" focusable="false"><use href="#w-av-leaf"/></svg></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><span class="mac-name cut">Ana</span><span class="mac-date">15:20</span></div>
+                        <div class="mac-last cut">The oolong arrived, it smells wonderful.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who"><div class="av av-blue"><span>B</span></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><span class="mac-name cut">Ben</span><span class="mac-date"><svg focusable="false"><use href="#w-checks"/></svg>14:47</span></div>
+                        <div class="mac-last cut">I'll save you a biscuit.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who"><div class="av av-violet"><span>TW</span></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><svg focusable="false"><use href="#w-i-channel"/></svg><span class="mac-name cut">Tea of the week</span><span class="mac-date">12:30</span></div>
+                        <div class="mac-last cut">Jasmine pearls: three minutes at 80 degrees.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who online"><div class="av av-pic"><svg viewBox="0 0 46 46" focusable="false"><use href="#w-av-bloom"/></svg></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><span class="mac-name cut">Chloe</span><span class="mac-date">11:05</span></div>
+                        <div class="mac-last cut">Save me a seat by the window.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who"><div class="av av-pink"><span>D</span></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><span class="mac-name cut">Dev</span><span class="mac-date"><svg focusable="false"><use href="#w-checks"/></svg>Sat</span></div>
+                        <div class="mac-last cut">Thanks for the recipe.</div>
+                      </div>
+                    </div>
+                    <div class="mac-row">
+                      <div class="mac-who"><div class="av av-pic"><svg viewBox="0 0 46 46" focusable="false"><use href="#w-av-book"/></svg></div></div>
+                      <div class="mac-main">
+                        <div class="mac-line"><svg focusable="false"><use href="#w-i-group"/></svg><span class="mac-name cut">Book circle</span><span class="mac-date">Fri</span></div>
+                        <div class="mac-last cut"><b>Ben:</b> Chapter four by Friday?</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mac-chat">
+                    <div class="mac-top">
+                      <svg class="back" focusable="false"><use href="#w-back"/></svg>
+                      <div class="mac-peer"><b class="cut">Tea club</b><span class="cut">5 members, 3 online</span></div>
+                      <svg focusable="false"><use href="#w-search"/></svg>
+                      <svg focusable="false"><use href="#w-panel"/></svg>
+                      <svg focusable="false"><use href="#w-dots"/></svg>
+                    </div>
+                    <div class="mac-msgs">
+                      <div class="wall"></div>
+                      <div class="mac-msg">
+                        <div class="av av-pink"><span>D</span></div>
+                        <div class="bubble">
+                          <div class="b-name pink">Dev</div>
+                          <div class="b-text">I'll bring honey biscuits on Sunday.</div>
+                          <div class="b-chips"><span class="chip"><svg focusable="false"><use href="#w-like"/></svg>2</span><span class="chip on"><svg focusable="false"><use href="#w-heart"/></svg>1</span></div>
+                          <div class="b-meta">15:41</div>
+                        </div>
+                      </div>
+                      <div class="mac-msg out">
+                        <div class="bubble">
+                          <div class="b-quote"><b class="cut">Dev</b><span class="cut">I'll bring honey biscuits on Sunday.</span></div>
+                          <div class="b-text">Perfect, I'll bring the blue cups.<i></i></div>
+                          <div class="b-meta">15:44<svg focusable="false"><use href="#w-checks"/></svg></div>
+                        </div>
+                      </div>
+                      <div class="mac-msg out">
+                        <div class="photo">
+                          <svg focusable="false"><use href="#w-photo"/></svg>
+                          <div class="b-meta">15:52<svg focusable="false"><use href="#w-checks"/></svg></div>
+                        </div>
+                      </div>
+                      <div class="mac-msg">
+                        <div class="av av-pic"><svg viewBox="0 0 46 46" focusable="false"><use href="#w-av-leaf"/></svg></div>
+                        <div class="bubble">
+                          <div class="b-name green">Ana</div>
+                          <div class="b-text">What a lovely pot. See you on Sunday.<i></i></div>
+                          <div class="b-meta">15:53</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mac-compose">
+                      <svg focusable="false"><use href="#w-attach"/></svg>
+                      <span class="cut">Write a message...</span>
+                      <svg focusable="false"><use href="#w-smile"/></svg>
+                      <svg focusable="false"><use href="#w-mic"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="shot shot-web" role="img" aria-label="Teagram Web in a phone-sized browser window, showing the same group chat.">
+              <div class="win web" aria-hidden="true">
+                <div class="wall"></div>
+                <div class="web-top">
+                  <svg focusable="false"><use href="#w-back"/></svg>
+                  <div class="av"><span>TC</span></div>
+                  <div class="web-peer"><b class="cut">Tea club</b><span class="cut">5 members</span></div>
+                  <svg focusable="false"><use href="#w-dots"/></svg>
+                </div>
+                <div class="web-msgs">
+                  <div class="web-msg">
+                    <div class="av av-pink"><span>D</span></div>
+                    <div class="bubble">
+                      <div class="b-name pink">Dev</div>
+                      <div class="b-text">I'll bring honey biscuits on Sunday.</div>
+                      <div class="b-chips"><span class="chip"><svg focusable="false"><use href="#w-like"/></svg><span>2</span></span><span class="chip on"><svg focusable="false"><use href="#w-heart"/></svg><span>1</span></span></div>
+                      <div class="b-meta"><span>15:41</span></div>
+                    </div>
+                  </div>
+                  <div class="web-msg out">
+                    <div class="bubble">
+                      <div class="b-quote"><b class="cut">Dev</b><span class="cut">I'll bring honey biscuits on Sunday.</span></div>
+                      <div class="b-text">Perfect, I'll bring the blue cups.<i></i></div>
+                      <div class="b-meta"><span>15:44</span><svg focusable="false"><use href="#w-checks"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="web-msg out">
+                    <div class="photo">
+                      <svg focusable="false"><use href="#w-photo"/></svg>
+                      <div class="b-meta"><span>15:52</span><svg focusable="false"><use href="#w-checks"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="web-msg">
+                    <div class="av av-pic"><svg viewBox="0 0 46 46" focusable="false"><use href="#w-av-leaf"/></svg></div>
+                    <div class="bubble">
+                      <div class="b-name green">Ana</div>
+                      <div class="b-text">What a lovely pot. See you on Sunday.<i></i></div>
+                      <div class="b-meta"><span>15:53</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="web-input">
+                  <div class="web-field">
+                    <svg focusable="false"><use href="#w-attach"/></svg>
+                    <span class="cut">Message</span>
+                    <svg focusable="false"><use href="#w-smile"/></svg>
+                  </div>
+                  <div class="web-mic"><svg focusable="false"><use href="#w-mic"/></svg></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -110,20 +347,21 @@
           <h2 id="get-title">Get Teagram</h2>
           <div class="get-grid">
             <article class="get-card">
-              <img class="get-icon" src="./assets/brand/mug-signal-256.png" width="72" height="72" alt="">
+              <img class="get-icon" src="./assets/brand/t-primary-256.png" width="72" height="72" alt="">
               <h3>Teagram for Mac</h3>
-              <p>Early builds for Macs with Apple silicon and macOS 13 or later.</p>
+              <p>Early builds for Macs with Apple silicon and macOS 13 or later. The app installs its own updates.</p>
               <p class="fine">You'll need the address of a Teagram server. <a href="#faq-open">How to open the app the first time</a></p>
               <div class="get-action">
-                <a class="btn btn-primary" href="https://github.com/teagramhq/teagram-desktop/releases">Download for macOS</a>
+                <a class="btn btn-secondary" href="https://github.com/teagramhq/teagram-desktop/releases">Download for macOS</a>
               </div>
             </article>
             <article class="get-card">
               <img class="get-icon" src="./assets/brand/t-primary-256.png" width="72" height="72" alt="">
               <h3>Teagram Web</h3>
-              <p>Use Teagram in your browser at web.teagram.io, with nothing to install.</p>
+              <p>Use Teagram in your browser, with nothing to install.</p>
+              <p class="fine">New accounts need an invite. <a href="#faq-account">How to get an account</a></p>
               <div class="get-action">
-                <p class="pill">Coming soon</p>
+                <a class="btn btn-primary" href="https://web.teagram.io/">Open Teagram Web</a>
               </div>
             </article>
           </div>
@@ -148,7 +386,7 @@
             </div>
             <div class="qa" id="faq-data">
               <h3>What does a Teagram server keep about me?</h3>
-              <p>Your username, profile, chats and files. For each signed-in session, its IP address, device, system and app version, which you can see and end in your list of sessions. A recovery email only if you add one, and short-lived counters per network that limit abuse such as password guessing. A server's operator can also turn on a Cloudflare check at sign-up, which shares your IP address with Cloudflare.</p>
+              <p>Your username, profile, chats and files, which whoever runs the server can read. For each signed-in session, its device, system and app version, which you can see and end in your list of sessions. By default a server keeps no IP address with a session and no email; its operator can turn either on. Your network address still feeds short-lived counters that limit abuse such as password guessing, and a server's backups and logs can hold older copies. An operator can also turn on a Cloudflare check at sign-up and sign-in, which shares your IP address with Cloudflare.</p>
             </div>
             <div class="qa" id="faq-cost">
               <h3>How much does Teagram cost?</h3>
@@ -156,7 +394,7 @@
             </div>
             <div class="qa" id="faq-account">
               <h3>How do I get an account?</h3>
-              <p>Accounts live on a Teagram server. Open Teagram for Mac, enter your server's address, then pick a username and password. No server yet? Run your own with <a href="https://github.com/teagramhq/teagram-server">Teagram Server</a>, or wait for Teagram Web, coming soon.</p>
+              <p>Accounts live on a Teagram server. On <a href="https://web.teagram.io/">Teagram Web</a>, a new account needs an invite from someone who already has an account there: open the invite link they send you, then pick a username and a password. With no invite, you can run your own server with <a href="https://github.com/teagramhq/teagram-server">Teagram Server</a>. Teagram for Mac signs in to your own server or one you're invited to.</p>
             </div>
             <div class="qa" id="faq-open">
               <h3>How do I open Teagram for Mac the first time?</h3>
@@ -164,7 +402,7 @@
             </div>
             <div class="qa" id="faq-platforms">
               <h3>Is there an app for iPhone, Android, Windows or Linux?</h3>
-              <p>No. Teagram for Mac is the only app. Teagram Web, coming soon, runs in the browser on other devices.</p>
+              <p>No. Teagram for Mac is the only app. On other devices, use Teagram Web in the browser.</p>
             </div>
           </div>
         </div>

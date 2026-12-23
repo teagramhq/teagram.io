@@ -44,7 +44,7 @@ The site is published with GitHub Pages: a push to `main` publishes `public/` on
 
 ## License
 
-The bundled Besley font in `public/assets/fonts/` is licensed under the [SIL Open Font License 1.1](public/assets/fonts/OFL.txt).
+The bundled Besley font in `public/assets/fonts/` is licensed under the [SIL Open Font License 1.1](public/assets/fonts/OFL.txt). The bundled Open Sans and Roboto fonts there, used in the drawn app windows, are licensed under the [Apache License 2.0](public/assets/fonts/Apache-2.0.txt).
 
 ## Not affiliated with Telegram
 

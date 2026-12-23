@@ -153,7 +153,7 @@ function pageText(source) {
   return source
     .replace(/<[^>]*>/g, ' ')
     .replace(/&#(x[\da-f]+|\d+);?/gi, (reference, code) => String.fromCodePoint(Number(`0${code}`)))
-    .replace(/&(nbsp;?|(NonBreakingSpace|ensp|emsp|emsp1[34]|numsp|puncsp|thinsp|ThinSpace|hairsp|VeryThinSpace|MediumSpace|Tab|NewLine);)/g, ' ')
+    .replace(/&(nbsp;?|(NonBreakingSpace|ensp|emsp|emsp1[34]|numsp|puncsp|thinsp|ThinSpace|hairsp|VeryThinSpace|MediumSpace|ThickSpace|Tab|NewLine);)/g, ' ')
     .replace(/\s+/g, ' ');
 }
 
@@ -296,6 +296,7 @@ test('claim checks read through links, line breaks and the drawn windows', () =>
     '<meta name="description" content="Anyone can create an account">',
     '<p>Anyone can&#32;create&#x20;an&#X9;account</p>',
     '<p>Anyone&#160can&nbsp create&ensp;an&NewLine;account</p>',
+    '<p>Anyone can&ThickSpace;create an account</p>',
   ]) {
     assert.throws(() => assertNeverSays(source, /Anyone can create an account/i, 'retired claim'), /retired claim/, source);
   }

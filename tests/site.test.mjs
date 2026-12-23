@@ -148,8 +148,13 @@ function showcase(page) {
   return section;
 }
 
+// Tags go first, so that a decoded "<" never reads as markup. \s covers every decoded space.
 function pageText(source) {
-  return source.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ');
+  return source
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&#(x[\da-f]+|\d+);?/gi, (reference, code) => String.fromCodePoint(Number(`0${code}`)))
+    .replace(/&(nbsp;?|(NonBreakingSpace|ensp|emsp|emsp1[34]|numsp|puncsp|thinsp|ThinSpace|hairsp|VeryThinSpace|MediumSpace|Tab|NewLine);)/g, ' ')
+    .replace(/\s+/g, ' ');
 }
 
 // Checks the source for attributes and metadata, and the text for phrases that markup or line breaks split.
@@ -289,6 +294,8 @@ test('claim checks read through links, line breaks and the drawn windows', () =>
     '<p>Anyone can <a href="#faq-account">create an account</a></p>',
     '<div class="win mac"><div class="b-text">Anyone can\n  <b>create</b> an&nbsp;account</div></div>',
     '<meta name="description" content="Anyone can create an account">',
+    '<p>Anyone can&#32;create&#x20;an&#X9;account</p>',
+    '<p>Anyone&#160can&nbsp create&ensp;an&NewLine;account</p>',
   ]) {
     assert.throws(() => assertNeverSays(source, /Anyone can create an account/i, 'retired claim'), /retired claim/, source);
   }
